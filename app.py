@@ -337,19 +337,20 @@ def main():
     with st.sidebar:
         st.header("Settings")
 
-        # Try st.secrets first (Streamlit Cloud), fall back to env var, then user input
-        default_key = ""
+        # Try secrets first, then env var. Only show input as fallback.
+        api_key = ""
         try:
-            default_key = st.secrets["SARVAM_API_KEY"]
+            api_key = st.secrets["SARVAM_API_KEY"]
         except Exception:
-            default_key = os.getenv("SARVAM_API_KEY", "")
+            api_key = os.getenv("SARVAM_API_KEY", "")
 
-        api_key = st.text_input(
-            "Sarvam API Key",
-            value=default_key,
-            type="password",
-            help="Set via Streamlit secrets (SARVAM_API_KEY) or paste here.",
-        )
+        if not api_key:
+            api_key = st.text_input(
+                "Sarvam API Key",
+                type="password",
+                placeholder="sk-...",
+                help="Paste your Sarvam API key. Get one at sarvam.ai",
+            )
 
         st.markdown("---")
         auto_save = st.checkbox("Save generated audio locally", value=True)
