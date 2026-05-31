@@ -336,11 +336,19 @@ def main():
     # Sidebar
     with st.sidebar:
         st.header("Settings")
+
+        # Try st.secrets first (Streamlit Cloud), fall back to env var, then user input
+        default_key = ""
+        try:
+            default_key = st.secrets["SARVAM_API_KEY"]
+        except Exception:
+            default_key = os.getenv("SARVAM_API_KEY", "")
+
         api_key = st.text_input(
             "Sarvam API Key",
-            value=os.getenv("SARVAM_API_KEY", ""),
+            value=default_key,
             type="password",
-            help="You can also set SARVAM_API_KEY env variable.",
+            help="Set via Streamlit secrets (SARVAM_API_KEY) or paste here.",
         )
 
         st.markdown("---")
